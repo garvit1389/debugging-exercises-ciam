@@ -1,0 +1,25 @@
+// BUG #3: This file has a misconfigured redirect_uri
+
+const authConfig = {
+  // OAuth Provider configuration
+  provider: {
+    authorizationEndpoint: 'http://localhost:8080/auth/authorize',
+    tokenEndpoint: 'http://localhost:8080/auth/token',
+    userInfoEndpoint: 'http://localhost:8080/auth/userinfo'
+  },
+
+  // Client configuration
+  client: {
+    id: 'debugging-app-client',
+    secret: 'super-secret-client-secret-12345'
+  },
+
+  // BUG: This redirect_uri doesn't match the actual callback route in backend!
+  // The route is /auth/callback but the config says /oauth/callback
+  redirectUri: 'http://localhost:5000/oauth/callback',  // ❌ WRONG PATH!
+
+  // Scopes to request
+  scopes: ['openid', 'profile', 'email']
+};
+
+module.exports = authConfig;
